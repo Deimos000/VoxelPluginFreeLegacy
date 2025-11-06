@@ -1,0 +1,39 @@
+This plugin is a powerful voxel engine for Unreal Engine, designed to create dynamic, destructible, and procedural voxel worlds. It provides a comprehensive suite of tools and features for generating and managing large-scale environments with a high degree of detail and interactivity.
+
+At its core, the plugin utilizes an octree-based Level of Detail (LOD) system to efficiently manage the rendering of voxel data. This allows for the creation of vast, seemingly infinite worlds while maintaining optimal performance. The octree structure enables the engine to dynamically adjust the level of detail based on the camera's distance from the terrain, ensuring that nearby areas are rendered with high fidelity while distant regions are represented with lower-resolution meshes.
+
+For large-scale terrain generation, the plugin leverages heightmaps to define the overall shape and features of the landscape. Heightmaps provide a 2D representation of the terrain's elevation, which is then used to generate the 3D voxel data. This approach allows for the creation of realistic and complex landscapes, from rolling hills to towering mountains. The plugin's Voxel AGraph system provides a node-based editor for creating and manipulating these heightmaps, offering a flexible and intuitive workflow for procedural world generation.
+
+### Important Files and Directories:
+
+- **`Source/Voxel/Public/VoxelWorld.h`**: This is the main actor class for the voxel world. It serves as the central hub for managing all aspects of the voxel environment, including the generator, LOD settings, materials, and collisions.
+
+- **`Source/Voxel/Public/VoxelOctree.h`**: This file contains the implementation of the octree data structure, which is fundamental to the plugin's LOD system. The octree is responsible for partitioning the world into chunks of varying sizes and determining the appropriate level of detail for each chunk.
+
+- **`Source/Voxel/Public/VoxelAssets/VoxelHeightmapAsset.h`**: This class defines the structure for heightmap assets, which are used to store 2D height data for terrain generation. It also includes properties for controlling the scale and offset of the heightmap.
+
+- **`Source/VoxelGraph`**: This module contains the entire Voxel Graph system, which is a node-based editor for creating procedural content. It allows developers to visually script complex generation rules, from sampling heightmaps to applying noise functions and blending materials.
+
+### SVO and Heightmap Usage:
+
+The plugin utilizes a **standard octree** for its LOD system, not a Sparse Voxel Octree (SVO). While an SVO is optimized for memory efficiency by not storing empty space, the implementation in this plugin (`VoxelOctree.h`) follows a more traditional approach, recursively subdividing the world into eight children until the desired level of detail is reached. This is a key distinction, as it impacts how the world data is stored and accessed.
+
+**Heightmaps** are the primary method for defining the large-scale structure of the terrain. The workflow is as follows:
+
+1.  A 2D heightmap is imported into the editor as a `VoxelHeightmapAsset`.
+2.  Within the Voxel Graph, a `VoxelHeightmapSamplerNode` is used to sample the heightmap data at specific X and Y coordinates.
+3.  The sampled height value is then used to determine the Z position of the voxel surface, effectively creating a 3D representation of the 2D heightmap.
+
+This approach is highly effective for creating vast, open landscapes and provides a straightforward way to control the overall shape of the voxel world.
+
+### Implementation Guidance:
+
+To implement this plugin into your own project, focus on the following steps and files:
+
+1.  **Set up the Voxel World**: Start by creating a `VoxelWorld` actor in your scene. This will be the main entry point for all your voxel-related configurations. Familiarize yourself with the properties in `VoxelWorld.h` to understand how to control the world's size, LOD, and material settings.
+
+2.  **Create a Voxel Graph**: The `VoxelGraph` module is where you'll define the procedural generation rules for your world. Create a new Voxel Graph asset and use the node-based editor to design your terrain.
+
+3.  **Use a Heightmap Asset**: For large-scale terrain, import a heightmap as a `VoxelHeightmapAsset`. In your Voxel Graph, use a `VoxelHeightmapSamplerNode` to sample this asset and generate the terrain.
+
+4.  **Understand the Core Logic**: To customize the plugin's functionality, you'll need to understand the core logic in `VoxelWorld.cpp`, `VoxelOctree.cpp`, and the various node implementations in the `VoxelGraph` module.
