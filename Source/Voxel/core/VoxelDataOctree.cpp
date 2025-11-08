@@ -1,6 +1,6 @@
 // Copyright Voxel Plugin SAS. All Rights Reserved.
 
-#include "VoxelData/VoxelDataOctree.h"
+#include "VoxelDataOctree.h"
 #include "VoxelData/VoxelDataUtilities.h"
 #include "VoxelGenerators/VoxelGeneratorInstance.h"
 #include "VoxelGenerators/VoxelGeneratorInstance.inl"

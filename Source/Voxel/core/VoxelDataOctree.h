@@ -10,9 +10,9 @@
 #include "VoxelQueryZone.h"
 #include "VoxelSharedMutex.h"
 #include "VoxelUtilities/VoxelMiscUtilities.h"
-#include "VoxelData/VoxelDataOctreeLeafData.h"
-#include "VoxelData/VoxelDataOctreeLeafUndoRedo.h"
-#include "VoxelData/VoxelDataOctreeLeafMultiplayer.h"
+#include "VoxelDataOctreeLeafData.h"
+#include "VoxelDataOctreeLeafUndoRedo.h"
+#include "VoxelDataOctreeLeafMultiplayer.h"
 #include "VoxelPlaceableItems/VoxelPlaceableItem.h"
 
 DECLARE_VOXEL_MEMORY_STAT(TEXT("Voxel Data Octrees Memory"), STAT_VoxelDataOctreesMemory, STATGROUP_VoxelMemory, VOXEL_API);

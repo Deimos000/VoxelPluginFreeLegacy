@@ -4,7 +4,7 @@
 #include "VoxelData/VoxelData.inl"
 #include "VoxelData/VoxelSave.h"
 #include "VoxelData/VoxelDataLock.h"
-#include "VoxelData/VoxelDataOctree.h"
+#include "VoxelDataOctree.h"
 #include "VoxelData/VoxelSaveUtilities.h"
 #include "VoxelData/VoxelDataUtilities.h"
 
