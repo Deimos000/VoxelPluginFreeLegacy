@@ -1,7 +1,7 @@
 // Copyright Voxel Plugin SAS. All Rights Reserved.
 
 #include "VoxelData/VoxelDataOctreeLeafUndoRedo.h"
-#include "VoxelData/VoxelDataOctree.h"
+#include "VoxelDataOctree.h"
 
 FVoxelDataOctreeLeafUndoRedo::FVoxelDataOctreeLeafUndoRedo(const FVoxelDataOctreeLeaf& Leaf)
 	: CurrentFrame(MakeUnique<FFrame>(Leaf))

@@ -24,6 +24,7 @@ public class Voxel : ModuleRules
 #endif
 
         PublicIncludePaths.Add(Path.Combine(ModuleDirectory, "Public"));
+        PublicIncludePaths.Add(Path.Combine(ModuleDirectory, "core"));
         PrivateIncludePaths.Add(Path.Combine(ModuleDirectory, "Private"));
 
         // For raytracing

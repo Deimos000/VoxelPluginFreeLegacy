@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "VoxelData/VoxelData.h"
-#include "VoxelData/VoxelDataOctree.h"
+#include "VoxelDataOctree.h"
 #include "VoxelUtilities/VoxelOctreeUtilities.h"
 #include "VoxelGenerators/VoxelGeneratorInstance.inl"
 
